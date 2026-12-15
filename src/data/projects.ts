@@ -473,7 +473,7 @@ export const projects = [
   ],
   links: {
     github: "https://github.com/eriks972/SearchAssist",
-    paper: "../SearchAssist__Transparent_Search_Recoverywith_Evidence_Constrained_Selection.pdf"
+    paper: "../files/SearchAssist__Transparent_Search_Recoverywith_Evidence_Constrained_Selection.pdf"
   },
   githubRepo: "eriks972/SearchAssist",
   problem:
