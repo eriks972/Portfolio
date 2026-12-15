@@ -74,6 +74,17 @@ if (project?.githubRepo) {
         GitHub
       </a>
     )}
+
+    {project.links.paper && (
+       <a
+  href={project.links.paper}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="px-5 py-2.5 rounded-lg border border-gray-300 font-medium hover:border-gray-500 transition"
+>
+  Read Paper
+</a>
+    )}
     
     {lastUpdated && (
   <p class="text-sm text-gray-500 mt-2">
