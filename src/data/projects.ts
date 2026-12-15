@@ -441,7 +441,68 @@ export const projects = [
     "Improve API performance through caching and more targeted data loading",
     "Expand automated coverage for historical edge cases, missing data, and cross-league navigation"
   ]
-}
+},
+{
+  slug: "searchassist-transparent-search",
+  title: "SearchAssist",
+  category: "Full Stack / Human-Computer Interaction / Search Systems",
+  description:
+    "A local web-search application with visible match reasons, editable spelling corrections, and saved search results, supported by a separate HCI research demo and reproducible benchmarking system.",
+  featured: true,
+  tech: [
+    "JavaScript",
+    "Node.js",
+    "HTML",
+    "CSS",
+    "SQLite",
+    "REST APIs",
+    "SearchApi",
+    "Python",
+    "Playwright",
+    "Node.js Test Runner",
+    "GitHub Actions",
+    "GitHub"
+  ],
+  highlights: [
+    "Built a public-web search application that retrieves Google results through a local Node.js server while keeping the SearchApi key outside the browser",
+    "Implemented evidence highlights, visible match reasons, and editable spelling suggestions with explicit Apply and Undo controls",
+    "Added SQLite search snapshots so users can reopen previous results without another API request, with explicit refresh controls and retrieval timestamps",
+    "Designed responsive interfaces with keyboard navigation, visible focus, loading feedback, cancellation, contextual error recovery, and searchable help",
+    "Used a 26-response formative survey to inform a separate research prototype comparing exact matching, approximate matching, and assisted search",
+    "Developed reproducible model and browser benchmarks with frozen policies, action traces, paired comparisons, and independent Python verification"
+  ],
+  links: {
+    github: "https://github.com/eriks972/SearchAssist",
+    paper: "public/files/SearchAssist__Transparent_Search_Recoverywith_Evidence_Constrained_Selection.pdf"
+  },
+  githubRepo: "eriks972/SearchAssist",
+  problem:
+    "People often search with incomplete names, spelling mistakes, abbreviations, or wording that differs from the available information. Approximate matching can recover related results, but a similar title does not establish that a result meets requirements such as location, availability, timing, or eligibility. Search interfaces also need to explain their behavior without silently changing the user's intent.",
+  solution:
+    "SearchAssist combines live web retrieval with transparent search support. A local Node.js server retrieves Google results through SearchApi, while the frontend highlights matching text, explains available evidence, and offers editable corrections that users choose whether to apply. SQLite preserves completed searches for later access without another API request. A separate research environment compares three interface conditions over a controlled directory and evaluates evidence-constrained behavior policies through reproducible synthetic and browser tests.",
+  architecture: [
+    "A responsive HTML, CSS, and JavaScript frontend provides live search, optional match reasons, editable corrections, saved searches, and help",
+    "A local Node.js HTTP server loads private configuration from .env.local and sends explicit search requests to SearchApi",
+    "The SearchApi integration retrieves Google results while preserving provider order and normalizing titles, URLs, and snippets",
+    "Matching and bounded requirement rules annotate returned text with evidence and possible contradictions without claiming to verify the full source page",
+    "Optional spelling suggestions use returned text and require user approval before submitting a corrected search",
+    "SQLite stores query and time-filter snapshots, allowing history navigation and repeat searches without another API request",
+    "A separate research hub exposes the controlled A/B/C demo, survey findings, study workspace, and generated benchmark reports",
+    "Model and Playwright browser runners evaluate frozen behavior policies across authored cases, seeds, profiles, interface conditions, and record orders",
+    "Python verifiers and trace-replay tools check outcomes, coverage, paired comparisons, action costs, and source and artifact hashes",
+    "GitHub Actions automates tests and benchmark workflows; synthetic findings remain separate from live-web relevance and human usability claims"
+  ],
+  images: [],
+  captions: [],
+  whatsNext: [
+    "Conduct participant-based usability testing to evaluate whether explanations and editable corrections improve search recovery and understanding",
+    "Expand evaluation cases for unsupported concepts, ambiguous wording, contradictions, and supported paraphrases",
+    "Evaluate live-search explanations separately from controlled-directory benchmark results",
+    "Improve correction coverage while preserving valid names, ambiguous terms, and explicit user control",
+    "Conduct a broader accessibility review with screen readers, keyboard-only interaction, and mobile devices",
+    "Add optional export and import of saved searches for moving local snapshots between computers"
+  ]
+},
 
 ];
 
